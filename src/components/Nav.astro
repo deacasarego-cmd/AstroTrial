@@ -1,0 +1,182 @@
+---
+const { logo, navLinks, navCTA } = Astro.props;
+---
+<header class="nav-shell" id="nav">
+  <div class="container nav-inner">
+    <!-- Logo -->
+    <a href="/" class="nav-logo" aria-label="Home">{logo}</a>
+
+    <!-- Desktop links -->
+    <nav class="nav-links" aria-label="Primary navigation">
+      {navLinks.map((l: any) => (
+        <a href={l.href} class="nav-link">{l.label}</a>
+      ))}
+    </nav>
+
+    <!-- CTA -->
+    <a href={navCTA.href} class="btn btn-primary nav-cta">{navCTA.label}</a>
+
+    <!-- Hamburger -->
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <!-- Mobile drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    {navLinks.map((l: any) => (
+      <a href={l.href} class="mobile-link">{l.label}</a>
+    ))}
+    <a href={navCTA.href} class="btn btn-primary" style="margin-top:.5rem">{navCTA.label}</a>
+  </div>
+</header>
+
+<script>
+  const nav       = document.getElementById('nav')!;
+  const hamburger = document.getElementById('hamburger')!;
+  const drawer    = document.getElementById('mobile-drawer')!;
+
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive: true });
+
+  hamburger.addEventListener('click', () => {
+    const open = hamburger.getAttribute('aria-expanded') === 'true';
+    hamburger.setAttribute('aria-expanded', String(!open));
+    drawer.setAttribute('aria-hidden', String(open));
+    drawer.classList.toggle('open', !open);
+    hamburger.classList.toggle('active', !open);
+  });
+
+  drawer.querySelectorAll('a').forEach(a =>
+    a.addEventListener('click', () => {
+      hamburger.setAttribute('aria-expanded', 'false');
+      drawer.setAttribute('aria-hidden', 'true');
+      drawer.classList.remove('open');
+      hamburger.classList.remove('active');
+    })
+  );
+
+  const sections = document.querySelectorAll('section[id]');
+  const allLinks = document.querySelectorAll('.nav-link, .mobile-link');
+
+  function setActive() {
+    let current = '';
+    sections.forEach(section => {
+      const el = section as HTMLElement;
+      if (window.scrollY >= el.offsetTop - 120) {
+        current = el.id;
+      }
+    });
+    allLinks.forEach(link => {
+      const href = link.getAttribute('href');
+      if (href === `#${current}`) {
+        link.classList.add('nav-link--active', 'mobile-link--active');
+      } else {
+        link.classList.remove('nav-link--active', 'mobile-link--active');
+      }
+    });
+  }
+
+  window.addEventListener('scroll', setActive, { passive: true });
+  setActive();
+</script>
+
+<style>
+.nav-shell {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(255,255,255,.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid transparent;
+  transition: border-color .25s, box-shadow .25s, background .25s;
+}
+.nav-shell.scrolled {
+  border-color: var(--border);
+  box-shadow: 0 2px 16px rgba(0,0,0,.06);
+  background: rgba(255,255,255,.96);
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  height: 68px;
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text);
+  margin-right: auto;
+  letter-spacing: -.03em;
+}
+.nav-logo span { color: var(--accent); }
+.nav-links {
+  display: flex;
+  gap: 1.75rem;
+}
+.nav-link {
+  font-size: .9rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: color var(--transition);
+}
+.nav-link:hover { color: var(--text); }
+.nav-cta { padding: .55rem 1.1rem; font-size: .875rem; }
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 36px; height: 36px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+.hamburger span {
+  display: block;
+  height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+  transition: transform .25s, opacity .25s;
+}
+.hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.mobile-drawer {
+  display: none;
+  flex-direction: column;
+  gap: .25rem;
+  padding: 1rem 1.5rem 1.5rem;
+  background: #fff;
+  border-top: 1px solid var(--border);
+}
+.mobile-drawer.open { display: flex; }
+.mobile-link {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text);
+  padding: .6rem 0;
+  border-bottom: 1px solid var(--border);
+}
+@media (max-width: 768px) {
+  .nav-links, .nav-cta { display: none; }
+  .hamburger { display: flex; }
+}
+.nav-link--active {
+  color: var(--text);
+  border-top: none !important;
+  border-left: none !important;
+  border-right: none !important;
+  border-bottom: 2px solid var(--accent) !important;
+  padding-bottom: 2px;
+}
+.mobile-link--active {
+  color: var(--accent);
+  border-left: 3px solid var(--accent);
+  padding-left: .75rem;
+}
+</style>

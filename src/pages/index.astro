@@ -1,11 +1,60 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+import ComplianceTools from '../components/ComplianceTools.astro';
+import CaseStudy from '../components/CaseStudy.astro';
+import FAQ from '../components/FAQ.astro';
+import FinalCTA from '../components/FinalCTA.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+// ── Swap this import to change industry ──────────────────────────────────────
+import { industry } from '../data/construction';
+// e.g. import { industry } from '../data/healthcare';
+// e.g. import { industry } from '../data/manufacturing';
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<BaseLayout metaTitle={industry.metaTitle} metaDescription={industry.metaDescription} slug={industry.slug}>
+  <Nav
+    logo={industry.logo}
+    navLinks={industry.navLinks}
+    navCTA={industry.navCTA}
+  />
+
+  <main id="main-content">
+    <Hero
+      heroEyebrow={industry.heroEyebrow}
+      heroHeadline={industry.heroHeadline}
+      heroSubhead={industry.heroSubhead}
+      heroCTA={industry.heroCTA}
+      heroSecondaryCTA={industry.heroSecondaryCTA}
+      heroImage={industry.heroImage}
+      heroImageAlt={industry.heroImageAlt}
+    />
+
+    <TrustStrip
+      trustStats={industry.trustStats}
+      painCards={industry.painCards}
+    />
+
+    <ComplianceTools
+      complianceLabel={industry.complianceLabel}
+      badges={industry.badges}
+    />
+
+    <CaseStudy caseStudy={industry.caseStudy} />
+
+    <FAQ
+      faqHeadline={industry.faqHeadline}
+      faqs={industry.faqs}
+      slug={industry.slug}
+    />
+
+    <FinalCTA
+      ctaHeadline={industry.ctaHeadline}
+      ctaSubhead={industry.ctaSubhead}
+      ctaPrimary={industry.ctaPrimary}
+      ctaSecondary={industry.ctaSecondary}
+    />
+  </main>
+</BaseLayout>

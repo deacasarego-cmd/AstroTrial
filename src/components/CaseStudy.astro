@@ -1,0 +1,92 @@
+---
+const { caseStudy } = Astro.props;
+---
+<section class="cs-section" id="case-study" aria-label="Case study">
+  <div class="container cs-grid">
+    <div class="cs-copy reveal">
+      <span class="eyebrow">{caseStudy.eyebrow}</span>
+      <h2 class="cs-headline">{caseStudy.headline}</h2>
+      <p class="cs-body">{caseStudy.body}</p>
+      <p class="cs-logo">{caseStudy.logoText}</p>
+    </div>
+
+    <ul class="cs-outcomes reveal" style="transition-delay:120ms">
+      {caseStudy.outcomes.map((o: any) => (
+        <li class="cs-outcome">
+          <span class="outcome-metric">{o.metric}</span>
+          <span class="outcome-label">{o.label}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+.cs-section {
+  background:
+    radial-gradient(ellipse 60% 60% at 100% 100%, rgba(20, 83, 110, 0.25) 0%, transparent 65%),
+    linear-gradient(225deg, #f0f6fa 0%, #f8f9fb 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+.cs-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+@media (min-width: 768px) {
+  .cs-grid { grid-template-columns: 3fr 2fr; gap: 4rem; }
+}
+.cs-headline {
+  font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+  color: var(--text);
+  margin-bottom: 1rem;
+  margin-top: .5rem;
+}
+.cs-body {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+  margin-bottom: 1.25rem;
+}
+.cs-logo {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--accent);
+  letter-spacing: .02em;
+}
+.cs-outcomes {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.cs-outcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 1.75rem 1.5rem;
+  background: #fff;
+  gap: .35rem;
+}
+.outcome-metric {
+  font-family: var(--font-display);
+  font-size: 2.75rem;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1;
+}
+.outcome-label {
+  font-size: .95rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+</style>

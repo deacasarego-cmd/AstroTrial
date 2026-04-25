@@ -1,0 +1,67 @@
+---
+const { complianceLabel, badges } = Astro.props;
+---
+<section class="compliance-section" aria-label="Compliance and integrations">
+  <div class="container">
+    <p class="compliance-label reveal">{complianceLabel}</p>
+    <ul class="badges-strip">
+      {badges.map((b: any, i: number) => (
+        <li class={`badge badge--${b.type} reveal`} style={`transition-delay:${i * 60}ms`}>
+          {b.type === 'compliance' && (
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          )}
+          {b.type === 'tool' && (
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          )}
+          <span>{b.name}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+.compliance-section {
+  padding-block: clamp(40px, 5vw, 32px);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.compliance-label {
+  text-align: center;
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 1.75rem;
+}
+.badges-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .75rem;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .5rem 1.1rem;
+  border-radius: 999px;
+  font-size: .875rem;
+  font-weight: 600;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.badge:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+.badge--compliance {
+  background: #edf7f0;
+  color: #1a7a3e;
+  border: 1px solid #c6e8d1;
+}
+.badge--compliance svg { color: #1a7a3e; }
+.badge--tool {
+  background: var(--accent-light);
+  color: var(--accent-dark);
+  border: 1px solid #c4e3f5;
+}
+.badge--tool svg { color: var(--accent); }
+</style>

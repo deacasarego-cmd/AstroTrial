@@ -1,0 +1,54 @@
+---
+export interface Props {
+  title: string;
+  description: string;
+  jsonLd?: object | object[];
+}
+
+const { title, description, jsonLd } = Astro.props;
+
+const canonical = Astro.url.pathname;
+const jsonLdScript = jsonLd
+  ? `<script type="application/ld+json">${JSON.stringify(
+      Array.isArray(jsonLd) ? jsonLd : [jsonLd]
+    )}</script>`
+  : "";
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <link rel="canonical" href={canonical} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+  href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap"
+  rel="stylesheet"
+/>
+    <link rel="stylesheet" href="/styles/global.css" />
+    <Fragment set:html={jsonLdScript} />
+  </head>
+  <body>
+    <slot />
+    <script>
+      // IntersectionObserver for .reveal animations
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+      );
+      document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+    </script>
+  </body>
+</html>

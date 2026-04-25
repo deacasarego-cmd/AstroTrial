@@ -1,0 +1,138 @@
+---
+const { trustStats, painCards } = Astro.props;
+
+const icons: Record<string, string> = {
+  "wifi-off": `<svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><line x1="1" y1="1" x2="23" y2="23"/><path d="M16.72 11.06A10.94 10.94 0 0112 10c-2.06 0-3.99.57-5.63 1.55"/><path d="M5 12.55a11 11 0 0114.08 0"/><path d="M1.42 9a16 16 0 0121.16 0"/><path d="M8.53 16.11a6 6 0 016.95 0"/><circle cx="12" cy="20" r="1"/></svg>`,
+  "shield-alert": `<svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`,
+  "hard-drive": `<svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><line x1="22" y1="12" x2="2" y2="12"/><path d="M5.45 5.11L2 12v6a2 2 0 002 2h16a2 2 0 002-2v-6l-3.45-6.89A2 2 0 0016.76 4H7.24a2 2 0 00-1.79 1.11z"/><line x1="6" y1="16" x2="6.01" y2="16"/><line x1="10" y1="16" x2="10.01" y2="16"/></svg>`,
+};
+---
+
+<!-- Stats strip -->
+<section class="trust-section" id="services" aria-label="Trust statistics">
+  <div class="container">
+    <ul class="stats-strip">
+      {trustStats.map((s: any) => (
+        <li class="stat-item reveal">
+          <span class="stat-value">{s.value}</span>
+          <span class="stat-label">{s.label}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<!-- Pain cards -->
+<section class="pain-section" aria-label="Pain points">
+  <div class="container">
+    <div class="pain-header reveal">
+      <span class="eyebrow">Why Construction Firms Switch to Us</span>
+      <h2 class="pain-h2">The IT problems holding your projects back</h2>
+    </div>
+    <div class="pain-grid">
+      {painCards.map((c: any, i: number) => (
+        <article class="pain-card reveal" style={`transition-delay:${i * 80}ms`}>
+          <div class="pain-icon" aria-hidden="true" set:html={icons[c.icon] ?? icons['hard-drive']} />
+          <h3 class="pain-title">{c.title}</h3>
+          <p class="pain-body">{c.body}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+.trust-section {
+  scroll-margin-top: 70px;
+  padding-block: clamp(32px, 4vw, 56px);
+  background: var(--bg-dark);
+}
+.stats-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px;
+}
+.stat-item {
+  flex: 1 1 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.5rem 1rem;
+  border-right: 1px solid rgba(255,255,255,.07);
+  text-align: center;
+}
+.stat-item:last-child { border-right: none; }
+.stat-value {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 800;
+  color: #fff;
+  line-height: 1;
+  margin-bottom: .4rem;
+}
+.stat-label {
+  font-size: .8rem;
+  font-weight: 500;
+  color: rgba(255,255,255,.5);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.pain-section {
+  padding-block: var(--section-py);
+  padding-bottom: 40px;
+  background:
+    radial-gradient(ellipse 60% 60% at 0% 100%, rgba(20, 83, 110, 0.25) 0%, transparent 65%),
+    linear-gradient(135deg, #f0f6fa 0%, #f8f9fb 100%);
+}
+.pain-header {
+  text-align: center;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+.pain-h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--text);
+  max-width: 600px;
+  margin-inline: auto;
+  margin-top: .5rem;
+}
+.pain-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+}
+.pain-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: clamp(2rem, 3.5vw, 2.75rem);
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+.pain-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-8px);
+}
+.pain-icon {
+  width: 52px;
+  height: 52px;
+  background: var(--accent-light);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  margin-bottom: 1.5rem;
+}
+.pain-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: .875rem;
+  color: var(--text);
+}
+.pain-body {
+  font-size: 1rem;
+  color: var(--text-muted);
+  line-height: 1.75;
+}
+</style>

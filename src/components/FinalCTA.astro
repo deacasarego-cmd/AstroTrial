@@ -1,0 +1,67 @@
+---
+const { ctaHeadline, ctaSubhead, ctaPrimary, ctaSecondary } = Astro.props;
+---
+<section class="cta-section" id="cta" aria-label="Book your assessment">
+  <div class="container cta-inner reveal">
+    <h2 class="cta-h2">{ctaHeadline}</h2>
+    <p class="cta-sub">{ctaSubhead}</p>
+    <div class="cta-actions">
+      <a href={ctaPrimary.href} class="btn btn-primary cta-btn">{ctaPrimary.label}</a>
+      <a href={ctaSecondary.href} class="btn btn-ghost-light">{ctaSecondary.label}</a>
+    </div>
+    <p class="cta-note">No commitment · No pitch deck · Just a clear plan</p>
+  </div>
+
+  <!-- Subtle grid pattern -->
+  <div class="cta-grid-bg" aria-hidden="true"></div>
+</section>
+
+<style>
+.cta-section {
+  background: var(--bg-dark);
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+.cta-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+  margin-inline: auto;
+}
+.cta-h2 {
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  color: #fff;
+  margin-bottom: 1rem;
+}
+.cta-sub {
+  font-size: 1.05rem;
+  color: rgba(255,255,255,.6);
+  line-height: 1.75;
+  margin-bottom: 2.25rem;
+}
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.cta-btn { padding: .875rem 2rem; font-size: 1rem; }
+.cta-note {
+  font-size: .8rem;
+  color: rgba(255,255,255,.35);
+  margin-top: .25rem;
+}
+/* Subtle dot grid */
+.cta-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+  pointer-events: none;
+}
+</style>
